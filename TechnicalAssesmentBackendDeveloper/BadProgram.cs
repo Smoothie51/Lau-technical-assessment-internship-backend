@@ -2,13 +2,13 @@
 
 class Booking
 {
-    public string GuestName;
-    public string RoomNumber;
-    public DateTime CheckInDate;
-    public DateTime CheckOutDate;
-    public double RatePerDay;
-    public double Discount;
-    public double TotalAmount;
+    private string GuestName { get; set; }
+    private string RoomNumber { get; set; }
+    private DateTime CheckInDate { get; set; }
+    private DateTime CheckOutDate { get; set; }
+    private double RatePerDay{ get; set; } 
+    private double Discount { get; set; }
+    private double TotalAmount { get; set; }
 
     public double GetAmountOwed()
     {
