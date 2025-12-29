@@ -11,6 +11,18 @@ class Booking
     public double discount;
     public double totalamount;
 
+    public double GetAmountOwed()
+    {
+        totalamount = GetTotalDate() * rateperday;
+        totalamount = totalamount - (totalamount * discount / 100);
+        return totalamount;
+    }
+
+    public int GetTotalDate()
+    {
+        return (checkoutdate - checkindate).Days;
+    }
+
     public void BookRoom(string name, string room, DateTime checkin, DateTime checkout, double rate, double discountRate)
     {
         guestname = name;
@@ -20,18 +32,14 @@ class Booking
         rateperday = rate;
         discount = discountRate;
 
-        totaldays = (checkout - checkin).Days;
-        totalamount = totaldays * rateperday;
-        totalamount = totalamount - (totalamount * discount / 100);
-
         LogBookingDetailsAsync();
 
         Console.WriteLine("Room Booked for " + guestname);
         Console.WriteLine("Room No: " + roomnumber);
         Console.WriteLine("Check-In: " + checkindate.ToString());
         Console.WriteLine("Check-Out: " + checkoutdate.ToString());
-        Console.WriteLine("Total Days: " + totaldays);
-        Console.WriteLine("Amount: " + totalamount);
+        Console.WriteLine("Total Days: " + GetTotalDate());
+        Console.WriteLine("Amount: " + GetAmountOwed());
     }
 
     public async Task LogBookingDetailsAsync()
