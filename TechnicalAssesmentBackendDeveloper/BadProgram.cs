@@ -2,42 +2,41 @@
 
 class Booking
 {
-    public string guestname;
-    public string roomnumber;
-    public DateTime checkindate;
-    public DateTime checkoutdate;
-    public int totaldays;
-    public double rateperday;
-    public double discount;
-    public double totalamount;
+    public string GuestName;
+    public string RoomNumber;
+    public DateTime CheckInDate;
+    public DateTime CheckOutDate;
+    public double RatePerDay;
+    public double Discount;
+    public double TotalAmount;
 
     public double GetAmountOwed()
     {
-        totalamount = GetTotalDate() * rateperday;
-        totalamount = totalamount - (totalamount * discount / 100);
-        return totalamount;
+        TotalAmount = GetTotalDate() * RatePerDay;
+        TotalAmount = TotalAmount - (TotalAmount * Discount / 100);
+        return TotalAmount;
     }
 
     public int GetTotalDate()
     {
-        return (checkoutdate - checkindate).Days;
+        return (CheckOutDate - CheckInDate).Days;
     }
 
-    public void BookRoom(string name, string room, DateTime checkin, DateTime checkout, double rate, double discountRate)
+    public async Task BookRoom(string name, string room, DateTime checkin, DateTime checkout, double rate, double discountRate)
     {
-        guestname = name;
-        roomnumber = room;
-        checkindate = checkin;
-        checkoutdate = checkout;
-        rateperday = rate;
-        discount = discountRate;
+        GuestName = name;
+        RoomNumber = room;
+        CheckInDate = checkin;
+        CheckOutDate = checkout;
+        RatePerDay = rate;
+        Discount = discountRate;
 
-        LogBookingDetailsAsync();
+        await LogBookingDetailsAsync();
 
-        Console.WriteLine("Room Booked for " + guestname);
-        Console.WriteLine("Room No: " + roomnumber);
-        Console.WriteLine("Check-In: " + checkindate.ToString());
-        Console.WriteLine("Check-Out: " + checkoutdate.ToString());
+        Console.WriteLine("Room Booked for " + GuestName);
+        Console.WriteLine("Room No: " + RoomNumber);
+        Console.WriteLine("Check-In: " + CheckInDate.ToString());
+        Console.WriteLine("Check-Out: " + CheckOutDate.ToString());
         Console.WriteLine("Total Days: " + GetTotalDate());
         Console.WriteLine("Amount: " + GetAmountOwed());
     }
@@ -51,13 +50,13 @@ class Booking
 
     public void Cancel()
     {
-        guestname = null;
-        roomnumber = null;
-        checkindate = DateTime.MinValue;
-        checkoutdate = DateTime.MinValue;
-        rateperday = 0;
-        discount = 0;
-        totalamount = 0;
+        GuestName = null;
+        RoomNumber = null;
+        CheckInDate = DateTime.MinValue;
+        CheckOutDate = DateTime.MinValue;
+        RatePerDay = 0;
+        Discount = 0;
+        TotalAmount = 0;
 
         Console.WriteLine("Booking cancelled");
     }
@@ -65,10 +64,10 @@ class Booking
 
 public static class AppHost
 {
-    static void Run(string[] args)
+    static async Task Run(string[] args)
     {
         Booking b = new Booking();
-        b.BookRoom("Alice", "101", DateTime.Now, DateTime.Now.AddDays(3), 150.5, 10);
+        await b.BookRoom("Alice", "101", DateTime.Now, DateTime.Now.AddDays(3), 150.5, 10);
         b.Cancel();
     }
 }
