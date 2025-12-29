@@ -28,7 +28,7 @@
     }
 }
 
-public class ItemManager
+public class ItemManager : IItemManager
 {
     private List<string> items = new List<string>();
 
@@ -96,4 +96,15 @@ public class Fruit
     {
         return name;
     }
+}
+
+public interface IItemManager
+{
+    public void AddItem(string item);
+
+    public void PrintAllItems();
+
+    public void RemoveItem(string item);
+
+    public void ClearAllItems();
 }
