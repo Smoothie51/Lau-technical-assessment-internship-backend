@@ -18,7 +18,11 @@
 
         // Part Three: Introduce a Fruit class and use the ItemManager<Fruit> to add a few fruits and print them on the console.
         // TODO: Implement this part three.
+        ItemManager<Fruit> basket = new ItemManager<Fruit>();
+        basket.AddItem(new Fruit ("Lemon"));
+        basket.AddItem(new Fruit ("Durian"));
 
+        basket.PrintAllItems();
         // Part Four (Bonus): Implement an interface IItemManager and make ItemManager implement it.
         // TODO: Implement this part four.
     }
@@ -56,7 +60,7 @@ public class ItemManager
 
 public class ItemManager<T>
 {
-    private List<T> items;
+    private List<T> items = new List<T>();
 
     public void AddItem(T item)
     {
@@ -74,5 +78,22 @@ public class ItemManager<T>
     public void ClearAllItems()
     {
         items = [];
+    }
+}
+
+public class Fruit
+{
+    private string name {get; set;}
+    public Fruit(string name)
+    {
+        this.name = name;
+    }
+    public void changeName(string newName)
+    {
+        name = newName;
+    }
+    public override string ToString()
+    {
+        return name;
     }
 }
