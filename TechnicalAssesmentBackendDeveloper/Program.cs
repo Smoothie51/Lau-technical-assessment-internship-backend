@@ -26,7 +26,7 @@
 
 public class ItemManager
 {
-    private List<string> items;
+    private List<string> items = new List<string>();
 
     public void AddItem(string item)
     {
